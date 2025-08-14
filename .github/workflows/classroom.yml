@@ -1,0 +1,119 @@
+name: Autograding Tests
+on: [push, workflow_dispatch, repository_dispatch]
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  build:
+    name: Autograding
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      # Sub-Task 1 Tests (20 points)
+      - name: Sub-Task 1 - Simple Function
+        id: test-functions-greet
+        uses: education/autograding-test-reporter@v1
+        with:
+          test-name: Sub-Task 1 - Simple Function
+          command: 'python3 -m unittest tests.TestDay3Subtasks.test_functions_greet'
+          points: 5
+
+      - name: Sub-Task 1 - Function with Parameter
+        id: test-functions-greet-user
+        uses: education/autograding-test-reporter@v1
+        with:
+          test-name: Sub-Task 1 - Function with Parameter
+          command: 'python3 -m unittest tests.TestDay3Subtasks.test_functions_greet_user'
+          points: 5
+
+      - name: Sub-Task 1 - Function with Return
+        id: test-functions-add
+        uses: education/autograding-test-reporter@v1
+        with:
+          test-name: Sub-Task 1 - Function with Return
+          command: 'python3 -m unittest tests.TestDay3Subtasks.test_functions_add'
+          points: 5
+
+      - name: Sub-Task 1 - Area Calculation Function
+        id: test-functions-circle-area
+        uses: education/autograding-test-reporter@v1
+        with:
+          test-name: Sub-Task 1 - Area Calculation Function
+          command: 'python3 -m unittest tests.TestDay3Subtasks.test_functions_circle_area'
+          points: 5
+
+      # Sub-Task 2 Tests (30 points)
+      - name: Sub-Task 2 - RPS Player Wins
+        id: test-rps-player-wins
+        uses: education/autograding-test-reporter@v1
+        with:
+          test-name: Sub-Task 2 - RPS Player Wins
+          command: 'python3 -m unittest tests.TestDay3Subtasks.test_rps_player_wins'
+          points: 10
+
+      - name: Sub-Task 2 - RPS Computer Wins
+        id: test-rps-computer-wins
+        uses: education/autograding-test-reporter@v1
+        with:
+          test-name: Sub-Task 2 - RPS Computer Wins
+          command: 'python3 -m unittest tests.TestDay3Subtasks.test_rps_computer_wins'
+          points: 10
+
+      - name: Sub-Task 2 - RPS Tie
+        id: test-rps-tie
+        uses: education/autograding-test-reporter@v1
+        with:
+          test-name: Sub-Task 2 - RPS Tie
+          command: 'python3 -m unittest tests.TestDay3Subtasks.test_rps_tie'
+          points: 10
+
+      # Homework Tests (50 points)
+      - name: Homework - Add and View Task
+        id: test-todo-add-and-view
+        uses: education/autograding-test-reporter@v1
+        with:
+          test-name: Homework - Add and View Task
+          command: 'python3 -m unittest tests.TestDay3Subtasks.test_todo_add_and_view'
+          points: 15
+
+      - name: Homework - View Empty List
+        id: test-todo-view-empty
+        uses: education/autograding-test-reporter@v1
+        with:
+          test-name: Homework - View Empty List
+          command: 'python3 -m unittest tests.TestDay3Subtasks.test_todo_view_empty'
+          points: 10
+
+      - name: Homework - Add and Remove Task
+        id: test-todo-add-and-remove
+        uses: education/autograding-test-reporter@v1
+        with:
+          test-name: Homework - Add and Remove Task
+          command: 'python3 -m unittest tests.TestDay3Subtasks.test_todo_add_and_remove'
+          points: 15
+
+      - name: Homework - Remove Invalid Task
+        id: test-todo-remove-invalid-number
+        uses: education/autograding-test-reporter@v1
+        with:
+          test-name: Homework - Remove Invalid Task
+          command: 'python3 -m unittest tests.TestDay3Subtasks.test_todo_remove_invalid_number'
+          points: 10
+
+      # Final Reporter
+      - name: Autograding Reporter
+        uses: education/autograding-grader-results@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
